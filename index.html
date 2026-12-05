@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heungjun Park — Projects</title>
+<meta name="description" content="Selected projects by Heungjun Park (Rockheung): agent tooling, protocols, reverse engineering and systems work.">
+<style>
+  :root {
+    --bg: #0d0f12; --panel: #14171c; --line: #242932; --text: #e6e8eb;
+    --muted: #8b93a1; --accent: #7cc4ff; --tag: #1b2029;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #fafaf9; --panel: #ffffff; --line: #e5e5e3; --text: #16181c; --muted: #5f6673; --accent: #0b63b6; --tag: #f1f2f4; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 72px 24px 96px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header h1 { font-size: 2.1rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header .sub { color: var(--muted); margin: 0 0 20px; }
+  header p.lead { font-size: 1.08rem; max-width: 720px; margin: 0 0 16px; }
+  .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: .95rem; }
+  h2 {
+    font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+    margin: 64px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 14px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; display: flex; flex-direction: column;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .card h3 .lang { font-size: .75rem; font-weight: 500; color: var(--muted); }
+  .card p { margin: 0 0 10px; font-size: .94rem; }
+  .card ul { margin: 0 0 12px; padding-left: 18px; font-size: .9rem; color: var(--muted); }
+  .card ul li { margin: 2px 0; }
+  .tags { margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tags span { background: var(--tag); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-size: .74rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { white-space: nowrap; width: 1%; padding-right: 18px; }
+  td.y { color: var(--muted); white-space: nowrap; width: 1%; text-align: right; }
+  footer { margin-top: 72px; color: var(--muted); font-size: .85rem; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--tag); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Heungjun Park</h1>
+  <p class="sub">Rockheung · Software engineer · Seoul, Korea · on GitHub since 2016</p>
+  <p class="lead">
+    I build tools that let AI agents do real work, and I take apart systems I don’t understand yet:
+    browser automation, agent memory, end-to-end encryption, firmware and USB protocols.
+    Most of what’s below I built to fix a problem I actually ran into, and I wrote down what I measured along the way.
+  </p>
+  <div class="links">
+    <a href="https://github.com/Rockheung">github.com/Rockheung</a>
+    <a href="https://github.com/Rockheung?tab=repositories&amp;type=source">All source repositories →</a>
+  </div>
+</header>
+
+<h2>Agent tooling</h2>
+<div class="grid">
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/tirno">tirno</a><span class="lang">TypeScript · v0.13</span></h3>
+    <p>A CLI that runs several Chrome sessions at once over raw CDP, with no LLM inside. It observes, records and plays back, and the calling agent decides what to do.</p>
+    <ul>
+      <li>Accessibility-tree snapshots with <code>@ref</code> handles: click without knowing selectors</li>
+      <li>Agents journal what they learn on a site and reuse it on the next attempt</li>
+      <li>Single self-contained binary, a new headless session in about 0.6 s, no sudo; CI and versioned releases</li>
+    </ul>
+    <div class="tags"><span>CDP</span><span>browser agents</span><span>Bun</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/plugings">plugings</a><span class="lang">22 plugins</span></h3>
+    <p>My Claude Code plugin marketplace: the guardrails and instruments I use every day to run coding agents.</p>
+    <ul>
+      <li><b>config-map</b>: resolves the settings cascade per path and renders it as an interactive map</li>
+      <li><b>confirm-gate</b>: a 15 s native dialog before irreversible shell commands, with a safe default per class</li>
+      <li><b>rectify</b> and <b>lore</b>: multi-agent self-audit against project rules, and a self-maintaining knowledge base for legacy codebases</li>
+      <li><b>secrets</b>: GPG-encrypted credential store that agents can read without seeing a passphrase prompt</li>
+    </ul>
+    <div class="tags"><span>Claude Code</span><span>hooks</span><span>multi-agent</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/mitmproxy-mcp">mitmproxy-mcp</a><span class="lang">Python</span></h3>
+    <p>An MCP server running inside a single <code>mitmdump</code> process, so an agent can inspect, filter, rewrite, map and block live HTTP traffic. It exposes 14 tools, including flow-to-cURL export and map-local/map-remote rules.</p>
+    <div class="tags"><span>MCP</span><span>mitmproxy</span><span>debugging</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/agent-memory-libsql">agent-memory-libsql</a><span class="lang">TypeScript · fork</span></h3>
+    <p>A fork of an open-source agent memory server, reworked so one memory store serves agents on several machines. It adds a libSQL/Turso storage backend in place of the single-host database.</p>
+    <div class="tags"><span>agent memory</span><span>libSQL</span><span>Turso</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/test-computer-use">test-computer-use</a><span class="lang">TypeScript</span></h3>
+    <p>A web automation loop built on the Computer Use API with Puppeteer. It handles signup and login flows from screenshots and coordinates only, never DOM selectors, and keeps a domain allow-list, a step budget and screenshot evidence for each run.</p>
+    <div class="tags"><span>computer use</span><span>vision agents</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/ai-translation-extension">ai-translation-extension</a><span class="lang">JavaScript</span></h3>
+    <p>A Chrome extension for in-place translation of selected text with a choice of <b>xAI Grok</b> or OpenAI, shown as an overlay next to the selection. It also has a context-menu entry and a settings page with a connection test.</p>
+    <div class="tags"><span>xAI API</span><span>Chrome MV3</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/herdr-kaku-bell">herdr-kaku-bell</a><span class="lang">Python</span></h3>
+    <p>When a coding agent in a background terminal pane is blocked waiting on you, this herdr plugin lights up its terminal tab. It works across remote servers by finding each client’s tty and writing the BEL itself.</p>
+    <div class="tags"><span>terminal</span><span>agent UX</span></div>
+  </article>
+
+</div>
+
+<h2>Protocols &amp; systems</h2>
+<div class="grid">
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/omemo-rs">omemo-rs</a><span class="lang">Rust</span></h3>
+    <p>A pure-Rust, MIT-licensed OMEMO 2 (XEP-0384) end-to-end encryption stack for XMPP. It keeps AGPL out of the dependency graph by porting the permissively licensed Python reference onto RustCrypto.</p>
+    <ul>
+      <li>XEdDSA, Double Ratchet, X3DH and stanza layers, each gated by byte-equal test-vector replay</li>
+      <li>1:1 and group (MUC) messaging on a real XMPP server; bidirectional interop with python-omemo</li>
+      <li>Legacy OMEMO 0.3 backend added alongside, also verified cross-implementation</li>
+    </ul>
+    <div class="tags"><span>cryptography</span><span>E2EE</span><span>XMPP</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/handlebars-ssr">handlebars-ssr</a><span class="lang">Node · Rust · PHP · Kotlin</span></h3>
+    <p>An SSR framework design in which a template is parsed once into a canonical, language-neutral AST, and each runtime compiles that AST natively: JS codegen, Rust closure trees, PHP eval, Kotlin lambdas.</p>
+    <ul>
+      <li>Same output across all four runtimes, checked against a handlebars oracle (40/40 and 38/38 fixtures)</li>
+      <li>Partials, block helpers and SafeString, with no interpreter at render time; PHP 7.0 to 8.5 compatible</li>
+    </ul>
+    <div class="tags"><span>compilers</span><span>SSR</span><span>polyglot</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/zig-xtensa-esp32s3">zig-xtensa-esp32s3</a><span class="lang">Zig</span></h3>
+    <p>Building Zig and LLVM from upstream sources with the experimental Xtensa backend, then running a Zig <code>app_main</code> on an ESP32-S3.</p>
+    <ul>
+      <li>Traced a <code>std.fmt</code> build failure to the LLVM Xtensa backend: the same bitcode fails on <code>llc</code> 22.1.8 and passes on 23.1.6</li>
+      <li>Records only what was observed: build times, versions and the flags that were needed</li>
+    </ul>
+    <div class="tags"><span>embedded</span><span>LLVM</span><span>toolchains</span></div>
+  </article>
+
+</div>
+
+<h2>Reverse engineering &amp; hardware</h2>
+<div class="grid">
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/modheader-analysis">modheader-analysis</a><span class="lang">JavaScript</span></h3>
+    <p>I unpacked a popular header-editing Chrome extension and found code that tracks visited domains, encrypts them with a hardcoded AES-GCM key and uploads them to a third-party endpoint. The repo has the write-up and a clean MV3 rewrite with a CDP-based end-to-end verification harness.</p>
+    <div class="tags"><span>security</span><span>privacy</span><span>Chrome extensions</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/mibox-kvm">mibox-kvm</a><span class="lang">Java</span></h3>
+    <p>Turns a $40 Android TV box and a USB capture/HID device into a Wi-Fi IP-KVM, with a browser UI that streams MJPEG and sends keyboard and absolute-position mouse input. It updates itself over the air from GitHub Releases.</p>
+    <ul>
+      <li>Found that enabling USB debugging kills the USB host port because of a shared PHY, and changed the dev workflow to match</li>
+      <li>Implemented UVC bulk streaming and the CH9329 serial HID protocol by hand; built without Gradle</li>
+    </ul>
+    <div class="tags"><span>Android</span><span>UVC</span><span>USB HID</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/mini-keyboard-spec">mini-keyboard-spec</a><span class="lang">Spec</span></h3>
+    <p>An unofficial USB HID protocol spec for cheap mini macro keypads that the vendor’s Windows tool doesn’t recognize. It covers report layout, opcodes, flash commit and the key tables, verified on real hardware.</p>
+    <div class="tags"><span>USB HID</span><span>protocol docs</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/ComfyUI-TLBVFI-TF32">ComfyUI-TLBVFI-TF32</a><span class="lang">Python · PyTorch</span></h3>
+    <p>A ComfyUI node for TLB-VFI, a diffusion-based video frame interpolation model from ICCV 2025, tuned for RTX 30/40 GPUs. It uses TF32 tensor cores and the cuDNN autotuner, keeps the whole pipeline on the GPU, and copies results back to the host once at the end.</p>
+    <div class="tags"><span>CUDA</span><span>diffusion</span><span>video</span></div>
+  </article>
+
+</div>
+
+<h2>Earlier work</h2>
+<table>
+  <tr><td><a href="https://github.com/Rockheung/vite-plugin-react-pol">vite-plugin-react-pol</a></td><td>Vite plugin that mounts a dev-server React SPA onto a live production page (4★)</td><td class="y">2024</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/unwrap-https-proxy">unwrap-https-proxy</a></td><td>Electron app with a local HTTPS-intercepting web proxy</td><td class="y">2024</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/nextjs-form-request-handle-on-page">nextjs-form-request-handle-on-page</a></td><td>Handling form submissions between Next.js pages</td><td class="y">2023</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/base64-decode-echo">base64-decode-echo</a></td><td>Cloudflare Worker that decodes base64 and echoes it back</td><td class="y">2023</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/php-ssg-react-example">php-ssg-react-example</a></td><td>React + Vite static generation for a PHP server</td><td class="y">2023</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/django-vuejs-webpack-skeleton">django-vuejs-webpack-skeleton</a></td><td>Django + Vue CLI 3 with HMR (2★)</td><td class="y">2018</td></tr>
+</table>
+
+<footer>
+  Heungjun Park · <a href="https://github.com/Rockheung">@Rockheung</a> · a single static page, no tracking
+</footer>
+
+</main>
+</body>
+</html>
