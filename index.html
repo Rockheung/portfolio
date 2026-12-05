@@ -89,13 +89,13 @@
 
   <article class="card">
     <h3><a href="https://github.com/Rockheung/tirno">tirno</a><span class="lang">TypeScript · v0.13</span></h3>
-    <p>A CLI that runs several Chrome sessions at once over raw CDP, with no LLM inside. It observes, records and plays back, and the calling agent decides what to do.</p>
+    <p>A CLI that runs many browser sessions at once with no LLM inside: Chrome over raw CDP, Firefox over Marionette and WebDriver BiDi (no geckodriver), and Safari through safaridriver. It observes, records and plays back, and the calling agent decides what to do.</p>
     <ul>
       <li>Accessibility-tree snapshots with <code>@ref</code> handles: click without knowing selectors</li>
       <li>Agents journal what they learn on a site and reuse it on the next attempt</li>
-      <li>Single self-contained binary, a new headless session in about 0.6 s, no sudo; CI and versioned releases</li>
+      <li>Single self-contained binary with no sudo; <code>tirno setup</code> fetches Chrome for Testing, and there is CI with versioned releases</li>
     </ul>
-    <div class="tags"><span>CDP</span><span>browser agents</span><span>Bun</span></div>
+    <div class="tags"><span>CDP</span><span>WebDriver BiDi</span><span>browser agents</span></div>
   </article>
 
   <article class="card">
