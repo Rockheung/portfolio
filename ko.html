@@ -47,6 +47,11 @@
   td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
   td:first-child { white-space: nowrap; width: 1%; padding-right: 18px; }
   td.y { color: var(--muted); white-space: nowrap; width: 1%; text-align: right; }
+  .featured { display: grid; gap: 16px; }
+  .featured .card { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); padding: 22px 26px; }
+  .featured .card h3 { font-size: 1.3rem; }
+  .featured .card p { font-size: 1rem; }
+  .featured .card ul { font-size: .94rem; }
   footer { margin-top: 72px; color: var(--muted); font-size: .85rem; }
   code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--tag); padding: 1px 5px; border-radius: 4px; }
 </style>
@@ -68,8 +73,19 @@
   </div>
 </header>
 
-<h2>에이전트 도구</h2>
-<div class="grid">
+<h2>대표 프로젝트</h2>
+<div class="featured">
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/Hiw">Hiw</a><span class="lang">Swift · Metal · v0.5.1</span></h3>
+    <p>Apple Silicon용 macOS 네이티브 미디어 탐색기입니다. Finder가 여는 모든 위치(로컬, SMB, NFS, FTP)의 영상·이미지를 빠르게 훑고, macOS가 재생하지 못하는 AV1/VP9 webm·mkv까지 프레임 단위로 정확히 탐색합니다.</p>
+    <ul>
+      <li>VideoToolbox를 비동기로 직접 부르고 Metal로 GPU에서 축소합니다. 4K H.264 기준 677fps, CPU 약 50%로, FFmpeg의 동기식 하드웨어 경로(75fps)보다 9배 빠릅니다</li>
+      <li>파일마다 하드웨어·소프트웨어 디코딩 속도를 재서 두 엔진을 경쟁시키고, 실패하면 FFmpeg로 되돌아갑니다</li>
+      <li>강건함이 최우선입니다. 분석에 시간 상한을 두어, 잘리거나 깨진 파일도 멈춤·크래시 없이 엽니다</li>
+    </ul>
+    <div class="tags"><span>VideoToolbox</span><span>Metal</span><span>FFmpeg</span><span>macOS</span></div>
+  </article>
 
   <article class="card">
     <h3><a href="https://github.com/Rockheung/tirno">tirno</a><span class="lang">TypeScript · v0.13</span></h3>
@@ -93,6 +109,11 @@
     </ul>
     <div class="tags"><span>Claude Code</span><span>훅</span><span>멀티 에이전트</span></div>
   </article>
+
+</div>
+
+<h2>에이전트 도구</h2>
+<div class="grid">
 
   <article class="card">
     <h3><a href="https://github.com/Rockheung/mitmproxy-mcp">mitmproxy-mcp</a><span class="lang">Python</span></h3>
@@ -128,17 +149,6 @@
 
 <h2>프로토콜 · 시스템</h2>
 <div class="grid">
-
-  <article class="card">
-    <h3><a href="https://github.com/Rockheung/Hiw">Hiw</a><span class="lang">Swift · Metal · v0.5.1</span></h3>
-    <p>Apple Silicon용 macOS 네이티브 미디어 탐색기입니다. Finder가 여는 모든 위치(로컬, SMB, NFS, FTP)의 영상·이미지를 빠르게 훑고, macOS가 재생하지 못하는 AV1/VP9 webm·mkv까지 프레임 단위로 정확히 탐색합니다.</p>
-    <ul>
-      <li>VideoToolbox를 비동기로 직접 부르고 Metal로 GPU에서 축소합니다. 4K H.264 기준 677fps, CPU 약 50%로, FFmpeg의 동기식 하드웨어 경로(75fps)보다 9배 빠릅니다</li>
-      <li>파일마다 하드웨어·소프트웨어 디코딩 속도를 재서 두 엔진을 경쟁시키고, 실패하면 FFmpeg로 되돌아갑니다</li>
-      <li>강건함이 최우선입니다. 분석에 시간 상한을 두어, 잘리거나 깨진 파일도 멈춤·크래시 없이 엽니다</li>
-    </ul>
-    <div class="tags"><span>VideoToolbox</span><span>Metal</span><span>FFmpeg</span><span>macOS</span></div>
-  </article>
 
   <article class="card">
     <h3><a href="https://github.com/Rockheung/omemo-rs">omemo-rs</a><span class="lang">Rust</span></h3>
