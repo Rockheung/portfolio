@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<link rel="alternate" hreflang="en" href="./">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>박흥준 — 프로젝트</title>
+<meta name="description" content="박흥준(Rockheung)의 프로젝트: 에이전트 도구, 프로토콜, 리버스 엔지니어링, 시스템 작업.">
+<style>
+  :root {
+    --bg: #0d0f12; --panel: #14171c; --line: #242932; --text: #e6e8eb;
+    --muted: #8b93a1; --accent: #7cc4ff; --tag: #1b2029;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #fafaf9; --panel: #ffffff; --line: #e5e5e3; --text: #16181c; --muted: #5f6673; --accent: #0b63b6; --tag: #f1f2f4; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  }
+  main { max-width: 920px; margin: 0 auto; padding: 72px 24px 96px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header h1 { font-size: 2.1rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header .sub { color: var(--muted); margin: 0 0 20px; }
+  header p.lead { font-size: 1.08rem; max-width: 720px; margin: 0 0 16px; }
+  .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: .95rem; }
+  h2 {
+    font-size: .8rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+    margin: 64px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 14px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; display: flex; flex-direction: column;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .card h3 .lang { font-size: .75rem; font-weight: 500; color: var(--muted); }
+  .card p { margin: 0 0 10px; font-size: .94rem; }
+  .card ul { margin: 0 0 12px; padding-left: 18px; font-size: .9rem; color: var(--muted); }
+  .card ul li { margin: 2px 0; }
+  .tags { margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tags span { background: var(--tag); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; font-size: .74rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  td { padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { white-space: nowrap; width: 1%; padding-right: 18px; }
+  td.y { color: var(--muted); white-space: nowrap; width: 1%; text-align: right; }
+  footer { margin-top: 72px; color: var(--muted); font-size: .85rem; }
+  code { font: .88em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--tag); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>박흥준</h1>
+  <p class="sub">Rockheung · 소프트웨어 엔지니어 · 서울 · 2016년부터 GitHub 활동 · <a href="./">English</a></p>
+  <p class="lead">
+    AI 에이전트가 실제로 일을 해내게 만드는 도구를 만들고, 아직 모르는 시스템은 직접 뜯어봅니다.
+    브라우저 자동화, 에이전트 메모리, 종단간 암호화, 펌웨어와 USB 프로토콜 같은 것들입니다.
+    아래 프로젝트는 대부분 제가 실제로 부딪힌 문제를 풀려고 만들었고, 그 과정에서 측정한 값을 함께 기록해 두었습니다.
+  </p>
+  <div class="links">
+    <a href="https://github.com/Rockheung">github.com/Rockheung</a>
+    <a href="https://github.com/Rockheung?tab=repositories&amp;type=source">전체 레포지토리 →</a>
+  </div>
+</header>
+
+<h2>에이전트 도구</h2>
+<div class="grid">
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/tirno">tirno</a><span class="lang">TypeScript · v0.13</span></h3>
+    <p>raw CDP 위에서 여러 Chrome 세션을 동시에 굴리는 CLI입니다. 안에 LLM이 없습니다. 보고, 기록하고, 다시 꺼내 줄 뿐이고, 무엇을 할지는 부르는 에이전트가 정합니다.</p>
+    <ul>
+      <li>접근성 트리 스냅샷과 <code>@ref</code> 핸들: 셀렉터를 몰라도 클릭할 수 있습니다</li>
+      <li>에이전트가 사이트에서 알아낸 것을 기록해 두고 다음 시도에 다시 꺼내 씁니다</li>
+      <li>단일 실행 파일, 헤드리스 세션 하나를 여는 데 약 0.6초, sudo 불필요, CI와 버전별 릴리즈</li>
+    </ul>
+    <div class="tags"><span>CDP</span><span>브라우저 에이전트</span><span>Bun</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/plugings">plugings</a><span class="lang">플러그인 22개</span></h3>
+    <p>Claude Code 플러그인 마켓플레이스입니다. 코딩 에이전트를 매일 굴리면서 직접 쓰는 안전장치와 계측 도구를 모았습니다.</p>
+    <ul>
+      <li><b>config-map</b>: 경로별 설정 상속(cascade)을 해소해 인터랙티브 지도로 보여 줍니다</li>
+      <li><b>confirm-gate</b>: 되돌릴 수 없는 셸 명령 앞에 15초 네이티브 확인 창을 띄우고, 응답이 없으면 명령 종류별 안전한 기본값을 따릅니다</li>
+      <li><b>rectify</b>, <b>lore</b>: 프로젝트 규칙 대비 멀티 에이전트 자기 감사, 레거시 코드베이스용 자가 유지 지식 베이스</li>
+      <li><b>secrets</b>: GPG로 암호화한 비밀값 저장소. 에이전트는 암호 입력 창 없이 읽기만 합니다</li>
+    </ul>
+    <div class="tags"><span>Claude Code</span><span>훅</span><span>멀티 에이전트</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/mitmproxy-mcp">mitmproxy-mcp</a><span class="lang">Python</span></h3>
+    <p><code>mitmdump</code> 프로세스 하나 안에서 도는 MCP 서버입니다. 에이전트가 실시간 HTTP 트래픽을 조회·필터링·수정·매핑·차단할 수 있습니다. flow를 cURL로 내보내기, map-local/map-remote 규칙을 포함해 도구 14개를 제공합니다.</p>
+    <div class="tags"><span>MCP</span><span>mitmproxy</span><span>디버깅</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/agent-memory-libsql">agent-memory-libsql</a><span class="lang">TypeScript · 포크</span></h3>
+    <p>오픈소스 에이전트 메모리 서버를 포크해, 여러 머신의 에이전트가 메모리 저장소 하나를 같이 쓰도록 고쳤습니다. 단일 호스트 DB 대신 libSQL/Turso 저장 백엔드를 붙였습니다.</p>
+    <div class="tags"><span>에이전트 메모리</span><span>libSQL</span><span>Turso</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/test-computer-use">test-computer-use</a><span class="lang">TypeScript</span></h3>
+    <p>Computer Use API와 Puppeteer로 만든 웹 자동화 루프입니다. DOM 셀렉터 없이 스크린샷과 좌표만으로 가입·로그인 흐름을 처리하고, 도메인 허용 목록과 단계 상한을 두며 실행마다 스크린샷 증거를 남깁니다.</p>
+    <div class="tags"><span>computer use</span><span>비전 에이전트</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/ai-translation-extension">ai-translation-extension</a><span class="lang">JavaScript</span></h3>
+    <p>선택한 텍스트를 <b>xAI Grok</b> 또는 OpenAI로 그 자리에서 번역해 선택 영역 옆에 오버레이로 띄우는 Chrome 확장입니다. 우클릭 메뉴와 연결 테스트가 있는 설정 페이지도 있습니다.</p>
+    <div class="tags"><span>xAI API</span><span>Chrome MV3</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/herdr-kaku-bell">herdr-kaku-bell</a><span class="lang">Python</span></h3>
+    <p>백그라운드 터미널 창의 코딩 에이전트가 내 응답을 기다리며 멈춰 있으면 그 터미널 탭에 표시를 켜는 herdr 플러그인입니다. 각 클라이언트의 tty를 찾아 BEL을 직접 써 넣는 방식이라 원격 서버에 붙어 있어도 동작합니다.</p>
+    <div class="tags"><span>터미널</span><span>에이전트 UX</span></div>
+  </article>
+
+</div>
+
+<h2>프로토콜 · 시스템</h2>
+<div class="grid">
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/Hiw">Hiw</a><span class="lang">Swift · Metal · v0.5.1</span></h3>
+    <p>Apple Silicon용 macOS 네이티브 미디어 탐색기입니다. Finder가 여는 모든 위치(로컬, SMB, NFS, FTP)의 영상·이미지를 빠르게 훑고, macOS가 재생하지 못하는 AV1/VP9 webm·mkv까지 프레임 단위로 정확히 탐색합니다.</p>
+    <ul>
+      <li>VideoToolbox를 비동기로 직접 부르고 Metal로 GPU에서 축소합니다. 4K H.264 기준 677fps, CPU 약 50%로, FFmpeg의 동기식 하드웨어 경로(75fps)보다 9배 빠릅니다</li>
+      <li>파일마다 하드웨어·소프트웨어 디코딩 속도를 재서 두 엔진을 경쟁시키고, 실패하면 FFmpeg로 되돌아갑니다</li>
+      <li>강건함이 최우선입니다. 분석에 시간 상한을 두어, 잘리거나 깨진 파일도 멈춤·크래시 없이 엽니다</li>
+    </ul>
+    <div class="tags"><span>VideoToolbox</span><span>Metal</span><span>FFmpeg</span><span>macOS</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/omemo-rs">omemo-rs</a><span class="lang">Rust</span></h3>
+    <p>XMPP용 OMEMO 2(XEP-0384) 종단간 암호화 스택을 순수 Rust, MIT 라이선스로 구현했습니다. 허용적 라이선스의 Python 레퍼런스를 RustCrypto 위로 옮겨, 의존성 그래프에서 AGPL을 뺐습니다.</p>
+    <ul>
+      <li>XEdDSA, Double Ratchet, X3DH, 스탠자 계층을 각각 바이트 단위로 일치하는 테스트 벡터 재생으로 검증</li>
+      <li>실제 XMPP 서버에서 1:1·그룹(MUC) 메시징, python-omemo와 양방향 상호운용</li>
+      <li>구버전 OMEMO 0.3 백엔드도 나란히 추가하고 교차 구현으로 검증</li>
+    </ul>
+    <div class="tags"><span>암호학</span><span>E2EE</span><span>XMPP</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/handlebars-ssr">handlebars-ssr</a><span class="lang">Node · Rust · PHP · Kotlin</span></h3>
+    <p>템플릿을 한 번만 파싱해 언어 중립적인 정본 AST로 만들고, 각 런타임이 그 AST를 네이티브로 컴파일하는 SSR 프레임워크 설계입니다. JS는 코드 생성, Rust는 클로저 트리, PHP는 eval, Kotlin은 람다로 컴파일합니다.</p>
+    <ul>
+      <li>네 런타임 모두 같은 출력. handlebars를 정답으로 삼아 검증(픽스처 40/40, 38/38)</li>
+      <li>partial, 블록 헬퍼, SafeString 지원. 렌더 시점에 인터프리터 없음, PHP 7.0~8.5 호환</li>
+    </ul>
+    <div class="tags"><span>컴파일러</span><span>SSR</span><span>다중 언어</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/zig-xtensa-esp32s3">zig-xtensa-esp32s3</a><span class="lang">Zig</span></h3>
+    <p>실험 단계인 Xtensa 백엔드를 넣어 Zig과 LLVM을 업스트림 소스에서 빌드하고, ESP32-S3에서 Zig으로 쓴 <code>app_main</code>을 돌렸습니다.</p>
+    <ul>
+      <li><code>std.fmt</code> 빌드 실패의 원인을 LLVM Xtensa 백엔드로 좁혔습니다. 같은 비트코드가 <code>llc</code> 22.1.8에선 실패하고 23.1.6에선 통과합니다</li>
+      <li>빌드 시간, 버전, 필요했던 플래그 등 직접 관찰한 것만 기록했습니다</li>
+    </ul>
+    <div class="tags"><span>임베디드</span><span>LLVM</span><span>툴체인</span></div>
+  </article>
+
+</div>
+
+<h2>리버스 엔지니어링 · 하드웨어</h2>
+<div class="grid">
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/modheader-analysis">modheader-analysis</a><span class="lang">JavaScript</span></h3>
+    <p>널리 쓰이는 헤더 수정 Chrome 확장을 풀어 보니, 방문한 도메인을 모아 하드코딩된 AES-GCM 키로 암호화한 뒤 제3자 서버로 올리는 코드가 들어 있었습니다. 분석 문서와 함께, 추적 코드를 뺀 MV3 재작성본과 CDP 기반 종단간 검증 하네스를 담았습니다.</p>
+    <div class="tags"><span>보안</span><span>프라이버시</span><span>Chrome 확장</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/mibox-kvm">mibox-kvm</a><span class="lang">Java</span></h3>
+    <p>5만 원대 안드로이드 TV 박스와 USB 캡처/HID 장치를 Wi-Fi IP-KVM으로 바꿨습니다. 브라우저 화면에서 MJPEG 영상을 보며 키보드와 절대 좌표 마우스를 보낼 수 있고, GitHub Releases로 OTA 업데이트됩니다.</p>
+    <ul>
+      <li>USB 디버깅을 켜면 PHY를 공유하는 USB 호스트 포트가 죽는다는 것을 찾아내고, 개발 절차를 그에 맞게 바꿨습니다</li>
+      <li>UVC 벌크 스트리밍과 CH9329 시리얼 HID 프로토콜을 직접 구현. Gradle 없이 빌드합니다</li>
+    </ul>
+    <div class="tags"><span>Android</span><span>UVC</span><span>USB HID</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/mini-keyboard-spec">mini-keyboard-spec</a><span class="lang">사양 문서</span></h3>
+    <p>제조사 Windows 설정 도구가 인식하지 못하는 저가 미니 매크로 키패드의 비공식 USB HID 프로토콜 사양입니다. 리포트 구조, 옵코드, 플래시 기록, 키 테이블을 다루고 실제 기기로 검증했습니다.</p>
+    <div class="tags"><span>USB HID</span><span>프로토콜 문서</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/ComfyUI-TLBVFI-TF32">ComfyUI-TLBVFI-TF32</a><span class="lang">Python · PyTorch</span></h3>
+    <p>ICCV 2025의 확산 모델 기반 영상 프레임 보간 모델 TLB-VFI를 RTX 30/40 GPU에 맞춰 튜닝한 ComfyUI 노드입니다. TF32 텐서 코어와 cuDNN 오토튜너를 쓰고, 파이프라인 전체를 GPU에 둔 채 결과는 마지막에 한 번만 호스트로 복사합니다.</p>
+    <div class="tags"><span>CUDA</span><span>확산 모델</span><span>영상</span></div>
+  </article>
+
+</div>
+
+<h2>이전 작업</h2>
+<table>
+  <tr><td><a href="https://github.com/Rockheung/vite-plugin-react-pol">vite-plugin-react-pol</a></td><td>개발 서버의 React SPA를 운영 중인 실제 페이지 위에 마운트하는 Vite 플러그인 (4★)</td><td class="y">2024</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/unwrap-https-proxy">unwrap-https-proxy</a></td><td>HTTPS를 가로채는 로컬 웹 프록시를 담은 Electron 앱</td><td class="y">2024</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/nextjs-form-request-handle-on-page">nextjs-form-request-handle-on-page</a></td><td>Next.js 페이지 사이의 폼 제출 처리</td><td class="y">2023</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/base64-decode-echo">base64-decode-echo</a></td><td>base64를 디코딩해 돌려주는 Cloudflare Worker</td><td class="y">2023</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/php-ssg-react-example">php-ssg-react-example</a></td><td>PHP 서버용 React + Vite 정적 생성</td><td class="y">2023</td></tr>
+  <tr><td><a href="https://github.com/Rockheung/django-vuejs-webpack-skeleton">django-vuejs-webpack-skeleton</a></td><td>Django + Vue CLI 3, HMR 지원 (2★)</td><td class="y">2018</td></tr>
+</table>
+
+<footer>
+  박흥준 · <a href="https://github.com/Rockheung">@Rockheung</a> · 정적 페이지 한 장, 추적 없음
+</footer>
+
+</main>
+</body>
+</html>
