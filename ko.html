@@ -77,17 +77,6 @@
 <div class="featured">
 
   <article class="card">
-    <h3><a href="https://github.com/Rockheung/Hiw">Hiw</a><span class="lang">Swift · Metal · v0.5.1</span></h3>
-    <p>Apple Silicon용 macOS 네이티브 미디어 탐색기입니다. Finder가 여는 모든 위치(로컬, SMB, NFS, FTP)의 영상·이미지를 빠르게 훑고, macOS가 재생하지 못하는 AV1/VP9 webm·mkv까지 프레임 단위로 정확히 탐색합니다.</p>
-    <ul>
-      <li>VideoToolbox를 비동기로 직접 부르고 Metal로 GPU에서 축소합니다. 4K H.264 기준 677fps, CPU 약 50%로, FFmpeg의 동기식 하드웨어 경로(75fps)보다 9배 빠릅니다</li>
-      <li>파일마다 하드웨어·소프트웨어 디코딩 속도를 재서 두 엔진을 경쟁시키고, 실패하면 FFmpeg로 되돌아갑니다</li>
-      <li>강건함이 최우선입니다. 분석에 시간 상한을 두어, 잘리거나 깨진 파일도 멈춤·크래시 없이 엽니다</li>
-    </ul>
-    <div class="tags"><span>VideoToolbox</span><span>Metal</span><span>FFmpeg</span><span>macOS</span></div>
-  </article>
-
-  <article class="card">
     <h3><a href="https://github.com/Rockheung/tirno">tirno</a><span class="lang">TypeScript · v0.13</span></h3>
     <p>여러 브라우저 세션을 동시에 굴리는 CLI입니다. Chrome은 raw CDP, Firefox는 geckodriver 없이 Marionette·WebDriver BiDi, Safari는 safaridriver로 붙습니다. 안에 LLM이 없습니다. 보고, 기록하고, 다시 꺼내 줄 뿐이고, 무엇을 할지는 부르는 에이전트가 정합니다.</p>
     <ul>
@@ -96,6 +85,17 @@
       <li>단일 실행 파일, sudo 불필요. <code>tirno setup</code>이 Chrome for Testing을 받아 오고, CI와 버전별 릴리즈가 있습니다</li>
     </ul>
     <div class="tags"><span>CDP</span><span>WebDriver BiDi</span><span>브라우저 에이전트</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/Hiw">Hiw</a><span class="lang">Swift · Metal · v0.5.1</span></h3>
+    <p>Apple Silicon용 macOS 네이티브 미디어 탐색기입니다. Finder가 여는 모든 위치(로컬, SMB, NFS, FTP)의 영상·이미지를 빠르게 훑고, macOS가 재생하지 못하는 AV1/VP9 webm·mkv까지 프레임 단위로 정확히 탐색합니다.</p>
+    <ul>
+      <li>VideoToolbox를 비동기로 직접 부르고 Metal로 GPU에서 축소합니다. 4K H.264 기준 677fps, CPU 약 50%로, FFmpeg의 동기식 하드웨어 경로(75fps)보다 9배 빠릅니다</li>
+      <li>파일마다 하드웨어·소프트웨어 디코딩 속도를 재서 두 엔진을 경쟁시키고, 실패하면 FFmpeg로 되돌아갑니다</li>
+      <li>강건함이 최우선입니다. 분석에 시간 상한을 두어, 잘리거나 깨진 파일도 멈춤·크래시 없이 엽니다</li>
+    </ul>
+    <div class="tags"><span>VideoToolbox</span><span>Metal</span><span>FFmpeg</span><span>macOS</span></div>
   </article>
 
   <article class="card">

@@ -77,17 +77,6 @@
 <div class="featured">
 
   <article class="card">
-    <h3><a href="https://github.com/Rockheung/Hiw">Hiw</a><span class="lang">Swift · Metal · v0.5.1</span></h3>
-    <p>A native macOS media browser for Apple Silicon that skims video and images from any location Finder can open (local disk, SMB, NFS, FTP) and seeks frame-accurately, including AV1/VP9 webm and mkv that macOS can’t play.</p>
-    <ul>
-      <li>Calls VideoToolbox asynchronously and downscales on the GPU with Metal: 4K H.264 at 677 fps and about 50% CPU, versus 75 fps through FFmpeg’s synchronous hardware path</li>
-      <li>Measures hardware and software decode speed for each file, races the two engines, and falls back to FFmpeg on failure</li>
-      <li>Robustness comes first: analysis has time bounds, and truncated or corrupted files open without hangs or crashes</li>
-    </ul>
-    <div class="tags"><span>VideoToolbox</span><span>Metal</span><span>FFmpeg</span><span>macOS</span></div>
-  </article>
-
-  <article class="card">
     <h3><a href="https://github.com/Rockheung/tirno">tirno</a><span class="lang">TypeScript · v0.13</span></h3>
     <p>A CLI that runs many browser sessions at once with no LLM inside: Chrome over raw CDP, Firefox over Marionette and WebDriver BiDi (no geckodriver), and Safari through safaridriver. It observes, records and plays back, and the calling agent decides what to do.</p>
     <ul>
@@ -96,6 +85,17 @@
       <li>Single self-contained binary with no sudo; <code>tirno setup</code> fetches Chrome for Testing, and there is CI with versioned releases</li>
     </ul>
     <div class="tags"><span>CDP</span><span>WebDriver BiDi</span><span>browser agents</span></div>
+  </article>
+
+  <article class="card">
+    <h3><a href="https://github.com/Rockheung/Hiw">Hiw</a><span class="lang">Swift · Metal · v0.5.1</span></h3>
+    <p>A native macOS media browser for Apple Silicon that skims video and images from any location Finder can open (local disk, SMB, NFS, FTP) and seeks frame-accurately, including AV1/VP9 webm and mkv that macOS can’t play.</p>
+    <ul>
+      <li>Calls VideoToolbox asynchronously and downscales on the GPU with Metal: 4K H.264 at 677 fps and about 50% CPU, versus 75 fps through FFmpeg’s synchronous hardware path</li>
+      <li>Measures hardware and software decode speed for each file, races the two engines, and falls back to FFmpeg on failure</li>
+      <li>Robustness comes first: analysis has time bounds, and truncated or corrupted files open without hangs or crashes</li>
+    </ul>
+    <div class="tags"><span>VideoToolbox</span><span>Metal</span><span>FFmpeg</span><span>macOS</span></div>
   </article>
 
   <article class="card">
