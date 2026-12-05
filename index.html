@@ -129,6 +129,17 @@
 <div class="grid">
 
   <article class="card">
+    <h3><a href="https://github.com/Rockheung/Hiw">Hiw</a><span class="lang">Swift · Metal · v0.5.1</span></h3>
+    <p>A native macOS media browser for Apple Silicon that skims video and images from any location Finder can open (local disk, SMB, NFS, FTP) and seeks frame-accurately, including AV1/VP9 webm and mkv that macOS can’t play.</p>
+    <ul>
+      <li>Calls VideoToolbox asynchronously and downscales on the GPU with Metal: 4K H.264 at 677 fps and about 50% CPU, versus 75 fps through FFmpeg’s synchronous hardware path</li>
+      <li>Measures hardware and software decode speed for each file, races the two engines, and falls back to FFmpeg on failure</li>
+      <li>Robustness comes first: analysis has time bounds, and truncated or corrupted files open without hangs or crashes</li>
+    </ul>
+    <div class="tags"><span>VideoToolbox</span><span>Metal</span><span>FFmpeg</span><span>macOS</span></div>
+  </article>
+
+  <article class="card">
     <h3><a href="https://github.com/Rockheung/omemo-rs">omemo-rs</a><span class="lang">Rust</span></h3>
     <p>A pure-Rust, MIT-licensed OMEMO 2 (XEP-0384) end-to-end encryption stack for XMPP. It keeps AGPL out of the dependency graph by porting the permissively licensed Python reference onto RustCrypto.</p>
     <ul>
